@@ -1,0 +1,30 @@
+import 'package:flutter/material.dart';
+import 'package:untitled1/Project3/screens/Welcscreen.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+void main()
+async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+    runApp(Myapp());
+}
+class Myapp extends StatefulWidget {
+  const Myapp({super.key});
+
+  @override
+  State<Myapp> createState() => _MyappState();
+}
+
+class _MyappState extends State<Myapp> {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home:WelcScreen(),
+      debugShowCheckedModeBanner:false
+    );
+  }
+}
+
